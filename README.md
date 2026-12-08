@@ -18,10 +18,16 @@ Página interactiva y código del **Taller 2** de *Introducción a la Computaci�
 | [`punto_1_2.py`](punto_1_2.py) | 1.2 | `secuencia_a_vector` y `f(s, x, b)` |
 | [`punto_1_3.py`](punto_1_3.py) | 1.3 | estrategia clásica `descubrir_clasico(n, consultar)` y `crear_caja(S, n)` |
 | [`punto_2_1.py`](punto_2_1.py) | 2.1 | codificador en Qiskit `construir_caja(n, S)` |
+| [`punto_2_2.py`](punto_2_2.py) | 2.2 | decodificador en Qiskit `descubrir(caja)`: la clave con una sola consulta |
+| [`entrega_2.py`](entrega_2.py) | Entrega | prueba reproducible: misma clave para las dos estrategias y número de consultas |
 
 ```bash
-pip install qiskit          # solo para punto_2_1.py
+pip install qiskit qiskit-aer   # para punto_2_1.py, punto_2_2.py y entrega_2.py
 python punto_1_2.py
 python punto_1_3.py
 python punto_2_1.py
+python punto_2_2.py
+python entrega_2.py
 ```
+
+![Circuito del decodificador (punto 2.2)](figuras/circuito_descubrir.png)
