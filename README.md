@@ -11,8 +11,9 @@ Página interactiva del **Taller 2** de *Introducción a la Computación Cuánti
   como compuertas `and` y `xor`, con los bits de la caja y una animación de la cadena de `xor`.
 - **¿Son equivalentes? (punto 1.1):** compara dos secuencias con todas las claves posibles.
 
-`caja.py` tiene las funciones `secuencia_a_vector` y `f(s, x, b)` del taller:
+`caja.py` tiene las funciones `secuencia_a_vector` y `f(s, x, b)` del punto 1.2, y `clasico.py` la estrategia clásica `descubrir_clasico(n, consultar)` del punto 1.3:
 
 ```bash
 python caja.py
+python clasico.py
 ```
