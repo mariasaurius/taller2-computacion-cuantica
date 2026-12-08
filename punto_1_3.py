@@ -1,7 +1,7 @@
 """Taller 2 -- La caja fuerte: estrategia clásica (punto 1.3)."""
 
 from itertools import product
-from caja import f
+from punto_1_2 import f
 
 
 def descubrir_clasico(n, consultar):
