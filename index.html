@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La caja fuerte</title>
+<meta name="description" content="Taller 2 de Introducción a la Computación Cuántica: la caja fuerte, la paridad de los botones y el circuito de compuertas de la aguja.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f7f6f2; --card:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:#d9d6cc;
+    --verde:#466B3F; --rojo:#A61C31; --gris:#b1b2b0; --azul:#1F5FA8;
+    --caja:#2f6f6b; --caja2:#24585a; --crema:#FFF8E7;
+    --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font:16px/1.55 Georgia,"Times New Roman",serif}
+  main{max-width:1180px;margin:0 auto;padding:28px 16px 48px}
+  header h1{font:600 1.75rem/1.2 var(--sans);margin:0 0 6px}
+  header p{margin:0;color:var(--muted);max-width:860px}
+  .barra{height:3px;background:var(--rojo);margin:14px 0 22px;max-width:240px}
+  h2{font:600 1.2rem/1.3 var(--sans);margin:0 0 4px}
+  h3{font:600 1rem/1.3 var(--sans);margin:16px 0 4px;color:var(--verde)}
+  .ayuda{font:.85rem/1.4 var(--sans);color:var(--muted);margin:0 0 10px}
+  .tarjeta{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+  .fila{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
+  @media (max-width:900px){.fila{grid-template-columns:1fr}}
+  .controles{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font:.9rem/1.3 var(--sans);margin:0 0 12px}
+  .grupo{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  button{font:inherit;font-family:var(--sans);border:1px solid var(--line);background:var(--card);border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+  button:hover{border-color:var(--rojo);color:var(--rojo)}
+  button.primario{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  button.primario:hover{background:#87172a;color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  .interruptor{display:inline-flex;flex-direction:column;align-items:center;gap:3px;font:.78rem var(--sans)}
+  .interruptor button{width:42px;padding:4px 0;font-weight:600}
+  .interruptor button.si{background:var(--verde);border-color:var(--verde);color:#fff}
+  .interruptor button.no{background:#eee;color:var(--muted)}
+  input[type=text]{font:.95rem var(--mono);padding:5px 8px;border:1px solid var(--line);border-radius:7px;width:150px}
+  select{font:inherit;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:#fff}
+  svg{width:100%;height:auto;display:block;user-select:none}
+  .lectura{font:.88rem/1.55 var(--mono);background:var(--crema);border:1px solid #efe3c4;border-radius:10px;padding:10px 12px}
+  .lectura .et{font-family:var(--sans);font-weight:600;color:var(--muted);display:inline-block;min-width:9.5em}
+  .uno{color:var(--rojo);font-weight:700}
+  .cero{color:#8a8a8a}
+  .msg{font:600 .95rem var(--sans);margin:8px 0 0;min-height:1.4em}
+  .msg.ok{color:var(--verde)} .msg.mal{color:var(--rojo)}
+  table{border-collapse:collapse;font:.85rem/1.4 var(--sans);width:100%}
+  th,td{padding:4px 8px;text-align:center;border-bottom:1px solid #ece9e0}
+  th{color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--line)}
+  tr.distingue td{background:#fbe9ec}
+  .scroll{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  .historial{font:.85rem/1.5 var(--mono);max-height:150px;overflow:auto;margin:8px 0 0;padding:0;list-style:none}
+  .historial li{border-bottom:1px dashed #e3dfd3;padding:2px 0}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+  pre.codigo{background:var(--crema);border:1px solid #efe3c4;border-radius:10px;padding:12px 14px;overflow:auto;font:.84rem/1.55 var(--mono);margin:0}
+  .kw{color:var(--verde);font-weight:700} .str{color:var(--rojo)} .com{color:#6b6f72;font-style:italic}
+  footer{margin-top:22px;color:var(--muted);font:.85rem/1.5 var(--sans)}
+  footer a{color:var(--azul)}
+  .etiqueta{font:600 .72rem var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--rojo)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="etiqueta">Taller 2 · Introducción a la Computación Cuántica · UNAL Medellín</div>
+  <h1>La caja fuerte</h1>
+  <p>La caja tiene $n$ botones y una aguja que apunta hacia arriba o hacia abajo. Cada pulsación de un botón
+  conectado gira la aguja media vuelta; los demás no la mueven. Configure la clave, pulse botones y observe
+  cómo la orientación final depende solo de la <em>paridad</em> de cada botón y cómo la calcula un circuito
+  de compuertas <code>and</code> y <code>xor</code>.</p>
+  <div class="barra"></div>
+</header>
+
+<!-- ============================ LA CAJA ============================ -->
+<section class="tarjeta">
+  <h2>1. Juegue con la caja</h2>
+  <p class="ayuda">Arriba: botones del codificador (sí = conectado). Abajo: el decodificador elige la orientación inicial,
+  pulsa botones y consulta. Con «Ocultar la clave» y «Cubrir la ventanilla» se juega como en el enunciado: descubra la clave y ábrala.</p>
+
+  <div class="controles">
+    <div class="grupo"><label for="selN">Número de botones $n$:</label>
+      <select id="selN"></select></div>
+    <div class="grupo"><button id="btnAzar">Clave al azar</button></div>
+    <div class="grupo"><label><input type="checkbox" id="chkOcultar"> Ocultar la clave</label></div>
+    <div class="grupo"><label><input type="checkbox" id="chkCubrir"> Cubrir la ventanilla</label></div>
+  </div>
+
+  <div class="fila">
+    <div>
+      <div class="controles" id="interruptores" aria-label="Clave del codificador"></div>
+      <svg id="svgCaja" viewBox="0 0 440 330" aria-label="Caja fuerte"></svg>
+      <div class="controles" style="margin-top:10px">
+        <div class="grupo"><span>Aguja inicial $b$:</span>
+          <button id="bArriba">↑ arriba (0)</button><button id="bAbajo">↓ abajo (1)</button></div>
+        <div class="grupo">
+          <button id="btnBorrar">Borrar secuencia</button>
+          <button id="btnConsultar" class="primario">Consultar</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="lectura" id="lectura"></div>
+      <h3>Consultas</h3>
+      <p class="ayuda" style="margin:0">Cada consulta queda registrada con su vector $x$, la orientación inicial y la final.</p>
+      <ul class="historial" id="historial"></ul>
+      <h3>Abrir</h3>
+      <div class="controles" id="propuesta" style="margin:4px 0"></div>
+      <div class="grupo"><button id="btnAbrir" class="primario">Abrir</button><button id="btnReiniciar">Nueva partida</button></div>
+      <div class="msg" id="msgAbrir"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CIRCUITO ============================ -->
+<section class="tarjeta">
+  <h2>2. El circuito de la aguja (punto 1.2)</h2>
+  <p class="ayuda">Es la fórmula $f(s,x,b)=b\oplus(s_1\wedge x_1)\oplus\cdots\oplus(s_n\wedge x_n)$ con los bits de la caja de arriba.
+  Cada <code>and</code> dice si el botón $i$ mueve la aguja; la cadena de <code>xor</code> lleva el bit de la aguja (en rojo cuando vale 1) y lo voltea cada vez que recibe un 1.</p>
+  <div class="controles"><button id="btnAnimar" class="primario">▶ Animar el circuito</button><span class="ayuda" id="ayudaCircuito" style="margin:0"></span></div>
+  <svg id="svgCircuito" viewBox="0 0 900 300" aria-label="Circuito de compuertas"></svg>
+</section>
+
+<!-- ============================ EQUIVALENCIA ============================ -->
+<section class="tarjeta">
+  <h2>3. ¿Son equivalentes? (punto 1.1)</h2>
+  <p class="ayuda">Dos secuencias son equivalentes si dejan la aguja igual para <em>toda</em> clave y toda orientación inicial.
+  La tabla prueba todas las claves: en rojo, las que distinguen las dos secuencias.</p>
+  <div class="controles">
+    <div class="grupo"><label for="secA">Secuencia $a$:</label><input type="text" id="secA" value="2,1,2,3"></div>
+    <div class="grupo"><label for="secB">Secuencia $a'$:</label><input type="text" id="secB" value="3,1"></div>
+    <div class="grupo"><button id="btnCompararEj">(2,1,2,3) vs (3,1)</button><button id="btnCompararNo">(1,2) vs (1)</button></div>
+  </div>
+  <div class="fila">
+    <div>
+      <div class="lectura" id="lecturaEq"></div>
+      <div class="msg" id="msgEq"></div>
+    </div>
+    <div class="scroll"><table id="tablaEq"></table></div>
+  </div>
+</section>
+
+<!-- ============================ EXPLICACIÓN ============================ -->
+<section class="tarjeta">
+  <h2>4. Resumen de las ideas</h2>
+  <h3>Lo que hace una secuencia con la aguja</h3>
+  <p>Si $k_i(a)$ es el número de veces que aparece el botón $i$ en la secuencia $a$, con la clave $S$ la aguja da
+  $$N_S(a)=\sum_{i\in S}k_i(a)$$
+  medias vueltas. Dos medias vueltas la devuelven a su lugar: si $N_S(a)$ es par termina como empezó y si es impar termina al revés.
+  El orden de las pulsaciones no importa, porque $N_S(a)$ solo cuenta.</p>
+  <h3>Criterio de equivalencia</h3>
+  <p>$a$ y $a'$ son equivalentes si y solo si cada botón aparece con la misma paridad en las dos. Si es así,
+  $N_S(a)-N_S(a')=\sum_{i\in S}\bigl(k_i(a)-k_i(a')\bigr)$ es una suma de pares, y dos enteros con diferencia par tienen la misma paridad.
+  Si algún botón $i$ tiene distinta paridad, la clave $S=\{i\}$ las distingue. Por eso cada secuencia se resume en el vector
+  $x=(x_1,\dots,x_n)$ con $x_i=1$ si el botón $i$ aparece un número impar de veces.</p>
+  <h3>La fórmula</h3>
+  <p>El botón $i$ mueve la aguja exactamente cuando $s_i\wedge x_i=1$. Hacer <code>xor</code> con $1$ voltea un bit y con $0$ lo deja igual, así que
+  $$f(s,x,b)=b\oplus(s_1\wedge x_1)\oplus(s_2\wedge x_2)\oplus\cdots\oplus(s_n\wedge x_n).$$</p>
+  <h3>El código (<a href="caja.py">caja.py</a>)</h3>
+  <pre class="codigo" id="codigo"></pre>
+</section>
+
+<footer>
+  María Paula Ardila Otero · Introducción a la Computación Cuántica (3010809), Universidad Nacional de Colombia, sede Medellín ·
+  <a href="https://github.com/mariasaurius/taller2-computacion-cuantica">código en GitHub</a>
+</footer>
+</main>
+
+<script>
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const COL = {rojo:"#A61C31", verde:"#466B3F", gris:"#b1b2b0", tinta:"#1d1d1f", muted:"#5f6368",
+             caja:"#2f6f6b", caja2:"#24585a", crema:"#FFF8E7", oro:"#f2c14e"};
+function el(parent, tag, attrs = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- lógica (igual que caja.py)
+function secuenciaAVector(sec, n) {
+  const x = new Array(n).fill(0);
+  for (const boton of sec) x[boton - 1] ^= 1;
+  return x;
+}
+function f(s, x, b) {
+  let r = b;
+  for (let i = 0; i < s.length; i++) r ^= (s[i] & x[i]);
+  return r;
+}
+function conteos(sec, n) {
+  const k = new Array(n).fill(0);
+  for (const boton of sec) k[boton - 1]++;
+  return k;
+}
+const bits = v => "(" + v.join(", ") + ")";
+const bitsHTML = v => "(" + v.map(c => c === "?" ? "?" : `<span class="${c ? "uno" : "cero"}">${c}</span>`).join(", ") + ")";
+const flecha = o => o ? "↓ abajo (1)" : "↑ arriba (0)";
+
+// ---------------------------------------------------------------- estado
+const E = {
+  n: 4, s: [1, 0, 1, 0], b: 0, sec: [], ocultar: false, cubrir: false, revelada: true,
+  consultas: [], propuesta: [0, 0, 0, 0], terminado: false,
+  ang: 0, objetivo: 0,           // ángulo de la aguja en grados (0 = arriba)
+};
+
+// ---------------------------------------------------------------- dibujo de la caja
+const svgCaja = $("svgCaja");
+let G = {};
+function dibujarCaja() {
+  svgCaja.innerHTML = "";
+  const defs = el(svgCaja, "defs");
+  const grad = el(defs, "linearGradient", {id: "gCaja", x1: 0, y1: 0, x2: 0, y2: 1});
+  el(grad, "stop", {offset: "0", "stop-color": "#3a8580"});
+  el(grad, "stop", {offset: "1", "stop-color": COL.caja2});
+  // cuerpo
+  el(svgCaja, "rect", {x: 20, y: 10, width: 400, height: 300, rx: 22, fill: "url(#gCaja)", stroke: "#1b4446", "stroke-width": 3});
+  el(svgCaja, "rect", {x: 34, y: 24, width: 372, height: 272, rx: 16, fill: "none", stroke: "#4c9a94", "stroke-width": 2, opacity: .7});
+  // remaches
+  for (const [cx, cy] of [[46, 36], [394, 36], [46, 284], [394, 284]]) el(svgCaja, "circle", {cx, cy, r: 5, fill: "#9bbfbb", stroke: "#1b4446"});
+  // dial / ventanilla
+  const cx = 220, cy = 112;
+  el(svgCaja, "circle", {cx, cy, r: 74, fill: "#c9d1cf", stroke: "#1b4446", "stroke-width": 4});
+  el(svgCaja, "circle", {cx, cy, r: 64, fill: "#f7f4ea", stroke: "#8a9a98", "stroke-width": 2});
+  el(svgCaja, "text", {x: cx, y: cy - 40, "text-anchor": "middle", "font-family": "system-ui,sans-serif", "font-weight": 700, "font-size": 13, fill: COL.tinta}, "ARRIBA");
+  el(svgCaja, "text", {x: cx, y: cy + 51, "text-anchor": "middle", "font-family": "system-ui,sans-serif", "font-weight": 700, "font-size": 13, fill: COL.tinta}, "ABAJO");
+  // aguja
+  const gA = el(svgCaja, "g", {});
+  el(gA, "polygon", {points: `${cx},${cy - 30} ${cx - 9},${cy - 10} ${cx - 3.5},${cy - 10} ${cx - 3.5},${cy + 22} ${cx + 3.5},${cy + 22} ${cx + 3.5},${cy - 10} ${cx + 9},${cy - 10}`,
+    fill: COL.rojo, stroke: "#5d0f1b", "stroke-width": 1.2});
+  el(svgCaja, "circle", {cx, cy, r: 6, fill: "#5d0f1b"});
+  G.aguja = gA; G.cx = cx; G.cy = cy;
+  // persiana (ventanilla cubierta)
+  const clip = el(defs, "clipPath", {id: "clipVent"});
+  el(clip, "circle", {cx, cy, r: 66});
+  const gP = el(svgCaja, "g", {"clip-path": "url(#clipVent)"});
+  const pers = el(gP, "g", {});
+  el(pers, "rect", {x: cx - 70, y: cy - 70, width: 140, height: 140, fill: "#9aa3a3"});
+  for (let i = 0; i < 7; i++) el(pers, "rect", {x: cx - 70, y: cy - 66 + i * 20, width: 140, height: 4, fill: "#7c8686"});
+  el(pers, "text", {x: cx, y: cy + 5, "text-anchor": "middle", "font-family": "system-ui,sans-serif", "font-weight": 700, "font-size": 14, fill: "#3e4646"}, "CUBIERTA");
+  G.persiana = pers;
+  // botones
+  G.botones = [];
+  const n = E.n, ancho = 360, x0 = 40 + (ancho - Math.min(n, 8) * 42) / 2 + 21;
+  for (let i = 1; i <= n; i++) {
+    const bx = x0 + (i - 1) * 42, by = 228;
+    const g = el(svgCaja, "g", {style: "cursor:pointer", role: "button", "aria-label": "Botón " + i, tabindex: 0});
+    const luz = el(g, "circle", {cx: bx, cy: by - 30, r: 5, fill: "#3b5f5e", stroke: "#173a3b"});
+    el(g, "rect", {x: bx - 17, y: by - 17, width: 34, height: 34, rx: 7, fill: "#1f4b4c"});
+    const cara = el(g, "rect", {x: bx - 17, y: by - 20, width: 34, height: 34, rx: 7, fill: "#f3efe2", stroke: "#173a3b", "stroke-width": 1.5});
+    el(g, "text", {x: bx, y: by + 2, "text-anchor": "middle", "font-family": "system-ui,sans-serif", "font-weight": 700, "font-size": 16, fill: COL.tinta}, i);
+    g.addEventListener("click", () => pulsar(i));
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pulsar(i); } });
+    G.botones.push({cara, luz});
+  }
+  el(svgCaja, "text", {x: 220, y: 282, "text-anchor": "middle", "font-family": "system-ui,sans-serif", "font-size": 12, fill: "#d8ece9"},
+     "Pulse los botones para formar la secuencia");
+}
+
+function actualizarCaja() {
+  G.botones.forEach(({luz}, i) => {
+    luz.setAttribute("fill", E.ocultar ? "#3b5f5e" : (E.s[i] ? COL.oro : "#3b5f5e"));
+  });
+  const cubierta = E.cubrir && !E.revelada;
+  G.persiana.style.transition = "transform .55s ease";
+  G.persiana.style.transform = cubierta ? "translateY(0px)" : "translateY(-140px)";
+}
+
+// animación de la aguja
+let anterior = null;
+function cuadro(t) {
+  if (anterior === null) anterior = t;
+  const dt = (t - anterior) / 1000; anterior = t;
+  const v = 540; // grados por segundo
+  if (E.ang !== E.objetivo) {
+    const d = E.objetivo - E.ang, paso = Math.sign(d) * Math.min(Math.abs(d), v * dt);
+    E.ang += paso;
+  }
+  G.aguja.setAttribute("transform", `rotate(${E.ang} ${G.cx} ${G.cy})`);
+  requestAnimationFrame(cuadro);
+}
+
+function destello(i) {
+  const c = G.botones[i - 1].cara;
+  c.setAttribute("fill", "#f2c14e");
+  setTimeout(() => c.setAttribute("fill", "#f3efe2"), 180);
+}
+
+// ---------------------------------------------------------------- acciones
+function nuevaConsulta() {
+  E.sec = []; E.revelada = !E.cubrir; E.consultada = false;
+  E.ang = E.objetivo = E.b * 180;
+}
+function pulsar(i) {
+  if (E.consultada) nuevaConsulta();                    // tras consultar, empieza otra consulta
+  E.sec.push(i);
+  if (E.s[i - 1]) E.objetivo += 180;
+  destello(i);
+  todo();
+}
+function consultar() {
+  const x = secuenciaAVector(E.sec, E.n);
+  const fin = f(E.s, x, E.b);
+  E.consultas.push({sec: E.sec.slice(), x, b: E.b, fin});
+  E.revelada = true; E.consultada = true;
+  todo();
+}
+
+// ---------------------------------------------------------------- paneles de texto
+function actualizarLectura() {
+  const n = E.n, x = secuenciaAVector(E.sec, n), k = conteos(E.sec, n);
+  const sAnd = E.s.map((si, i) => si & x[i]);
+  const N = E.s.reduce((acc, si, i) => acc + si * k[i], 0);
+  const fin = f(E.s, x, E.b);
+  const verS = !E.ocultar, verF = !(E.cubrir && !E.revelada);
+  const filas = [
+    ["Secuencia", E.sec.length ? "(" + E.sec.join(", ") + ")" : "(vacía)"],
+    ["Conteos $k_i$", bits(k)],
+    ["Vector $x$", bitsHTML(x)],
+    ["Clave $s$", verS ? bitsHTML(E.s) : "(oculta)"],
+    ["$s_i\\wedge x_i$", verS ? bitsHTML(sAnd) : "?"],
+    ["Medias vueltas $N_S$", verS ? `${N} (${N % 2 ? "impar" : "par"})` : "?"],
+    ["Aguja inicial $b$", flecha(E.b)],
+    ["Aguja final $f$", verF ? `<span class="${fin ? "uno" : ""}">${flecha(fin)}</span>` : "(cubierta: pulse Consultar)"],
+  ];
+  $("lectura").innerHTML = filas.map(([a, b]) => `<div><span class="et">${a}</span> ${b}</div>`).join("");
+  render($("lectura"));
+  $("historial").innerHTML = E.consultas.length
+    ? E.consultas.map((c, j) => `<li>#${j + 1}  x=${bits(c.x)}  b=${c.b} → ${c.fin ? "↓ abajo" : "↑ arriba"}</li>`).join("")
+    : '<li style="color:#8a8a8a">Aún no hay consultas.</li>';
+  $("bArriba").classList.toggle("primario", E.b === 0);
+  $("bAbajo").classList.toggle("primario", E.b === 1);
+}
+
+function construirInterruptores() {
+  const cont = $("interruptores"); cont.innerHTML = "";
+  const etq = document.createElement("span"); etq.textContent = "Clave:"; etq.style.fontWeight = 600; cont.appendChild(etq);
+  for (let i = 0; i < E.n; i++) {
+    const w = document.createElement("div"); w.className = "interruptor";
+    const bt = document.createElement("button");
+    const pintar = () => {
+      if (E.ocultar) { bt.textContent = "?"; bt.className = ""; bt.disabled = true; }
+      else { bt.textContent = E.s[i] ? "sí" : "no"; bt.className = E.s[i] ? "si" : "no"; bt.disabled = false; }
+    };
+    bt.addEventListener("click", () => { E.s[i] ^= 1; nuevaConsulta(); construirInterruptores(); todo(); });
+    pintar();
+    const lab = document.createElement("span"); lab.textContent = "botón " + (i + 1);
+    w.append(bt, lab); cont.appendChild(w);
+  }
+  // propuesta para abrir
+  const pr = $("propuesta"); pr.innerHTML = "<span>Botones que cree conectados:</span>";
+  for (let i = 0; i < E.n; i++) {
+    const bt = document.createElement("button");
+    bt.textContent = i + 1;
+    bt.className = E.propuesta[i] ? "primario" : "";
+    bt.addEventListener("click", () => { E.propuesta[i] ^= 1; construirInterruptores(); });
+    pr.appendChild(bt);
+  }
+}
+
+function abrir() {
+  const ok = E.propuesta.every((p, i) => p === E.s[i]);
+  const m = $("msgAbrir");
+  if (ok) { m.className = "msg ok"; m.textContent = `¡La caja se abrió! Usó ${E.consultas.length} consulta(s).`; }
+  else { m.className = "msg mal"; m.textContent = "La caja se bloqueó: la combinación no era la clave. La clave era {" +
+         E.s.map((v, i) => v ? i + 1 : null).filter(v => v).join(", ") + "}."; }
+  if (E.ocultar) { E.ocultar = false; $("chkOcultar").checked = false; construirInterruptores(); }
+  $("btnAbrir").disabled = true;
+  todo();
+}
+function reiniciar() {
+  E.consultas = []; E.propuesta = new Array(E.n).fill(0);
+  $("msgAbrir").textContent = ""; $("btnAbrir").disabled = false;
+  nuevaConsulta(); construirInterruptores(); todo();
+}
+
+// ---------------------------------------------------------------- circuito
+const svgC = $("svgCircuito");
+let animando = false, pasoAnim = -1;
+function dibujarCircuito() {
+  svgC.innerHTML = "";
+  const n = E.n, x = secuenciaAVector(E.sec, n), oculto = E.ocultar;
+  const W = Math.max(560, 150 + n * 110), H = 300;
+  svgC.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svgC.style.width = W + "px"; svgC.style.maxWidth = "100%"; svgC.style.margin = "0 auto";
+  const yX = 70, yA = 175, yIn = 262;
+  const xs = i => 120 + i * 110;           // centro de la compuerta i (0..n-1)
+  // valores de la aguja a lo largo de la cadena
+  const and = E.s.map((si, i) => si & x[i]);
+  const cad = [E.b]; for (let i = 0; i < n; i++) cad.push(cad[i] ^ and[i]);
+  const lim = animando ? pasoAnim : n;     // hasta dónde se muestra el valor
+  const colorBit = (v, vis = true) => !vis ? COL.gris : (v ? COL.rojo : "#7d7d7d");
+  const txt = (xx, yy, t, a = {}) => el(svgC, "text", Object.assign({x: xx, y: yy, "text-anchor": "middle", "font-family": "system-ui,sans-serif", "font-size": 13, fill: COL.tinta}, a), t);
+  const caja = (cx, cy, t, activo) => {
+    el(svgC, "rect", {x: cx - 26, y: cy - 16, width: 52, height: 32, rx: 6, fill: activo ? "#fff3d6" : "#fff", stroke: activo ? COL.oro : COL.tinta, "stroke-width": activo ? 3 : 1.6});
+    txt(cx, cy + 5, t, {"font-family": "ui-monospace,Menlo,monospace", "font-size": 13});
+  };
+  // cable de entrada b
+  el(svgC, "line", {x1: 30, y1: yX, x2: xs(0) - 26, y2: yX, stroke: colorBit(cad[0]), "stroke-width": 4});
+  txt(18, yX + 5, "b", {"font-style": "italic", "font-size": 16});
+  txt((30 + xs(0) - 26) / 2, yX - 10, cad[0], {fill: colorBit(cad[0]), "font-weight": 700});
+  for (let i = 0; i < n; i++) {
+    const cx = xs(i);
+    const visAnd = !oculto;
+    // entradas del and
+    el(svgC, "line", {x1: cx - 12, y1: yIn, x2: cx - 12, y2: yA + 16, stroke: oculto ? COL.gris : colorBit(E.s[i]), "stroke-width": 2.2});
+    el(svgC, "line", {x1: cx + 12, y1: yIn, x2: cx + 12, y2: yA + 16, stroke: colorBit(x[i]), "stroke-width": 2.2});
+    txt(cx - 12, yIn + 18, oculto ? "?" : E.s[i], {fill: oculto ? COL.muted : colorBit(E.s[i]), "font-weight": 700});
+    txt(cx + 12, yIn + 18, x[i], {fill: colorBit(x[i]), "font-weight": 700});
+    txt(cx - 12, yIn + 34, `s${sub(i + 1)}`, {"font-size": 11, fill: COL.muted});
+    txt(cx + 12, yIn + 34, `x${sub(i + 1)}`, {"font-size": 11, fill: COL.muted});
+    caja(cx, yA, "and", false);
+    // salida del and hacia el xor
+    el(svgC, "line", {x1: cx, y1: yA - 16, x2: cx, y2: yX + 16, stroke: visAnd ? colorBit(and[i]) : COL.gris, "stroke-width": 2.6});
+    txt(cx + 22, (yA + yX) / 2 + 4, visAnd ? and[i] : "?", {fill: visAnd ? colorBit(and[i]) : COL.muted, "font-weight": 700, "text-anchor": "start"});
+    caja(cx, yX, "xor", animando && pasoAnim === i + 1);
+    // cable de la aguja hacia la siguiente compuerta
+    const x2 = i < n - 1 ? xs(i + 1) - 26 : W - 70;
+    const vis = !oculto && i + 1 <= lim;
+    el(svgC, "line", {x1: cx + 26, y1: yX, x2, y2: yX, stroke: colorBit(cad[i + 1], vis), "stroke-width": 4});
+    txt((cx + 26 + x2) / 2, yX - 10, vis ? cad[i + 1] : "?", {fill: vis ? colorBit(cad[i + 1]) : COL.muted, "font-weight": 700});
+  }
+  el(svgC, "polygon", {points: `${W - 70},${yX - 7} ${W - 58},${yX} ${W - 70},${yX + 7}`, fill: colorBit(cad[n], !oculto && lim >= n)});
+  txt(W - 30, yX + 5, "f", {"font-style": "italic", "font-size": 16});
+  $("ayudaCircuito").textContent = oculto ? "Con la clave oculta, el circuito no puede mostrar los valores de s." : "";
+  $("btnAnimar").disabled = oculto || animando;
+}
+function sub(k) { return String(k).split("").map(d => "₀₁₂₃₄₅₆₇₈₉"[+d]).join(""); }
+function animarCircuito() {
+  animando = true; pasoAnim = 0; dibujarCircuito();
+  const t = setInterval(() => {
+    pasoAnim++;
+    if (pasoAnim > E.n) { clearInterval(t); animando = false; pasoAnim = -1; }
+    dibujarCircuito();
+  }, 750);
+}
+
+// ---------------------------------------------------------------- equivalencia
+function leerSecuencia(txt, n) {
+  const t = txt.replace(/[()\s]/g, "");
+  if (t === "") return [];
+  const v = t.split(",").map(Number);
+  if (v.some(b => !Number.isInteger(b) || b < 1 || b > n)) return null;
+  return v;
+}
+function compararSecuencias() {
+  const n = E.n;
+  const a = leerSecuencia($("secA").value, n), a2 = leerSecuencia($("secB").value, n);
+  const msg = $("msgEq");
+  if (!a || !a2) {
+    msg.className = "msg mal"; msg.textContent = `Escriba los botones separados por comas, entre 1 y ${n}.`;
+    $("lecturaEq").innerHTML = ""; $("tablaEq").innerHTML = ""; return;
+  }
+  const k1 = conteos(a, n), k2 = conteos(a2, n), x1 = secuenciaAVector(a, n), x2 = secuenciaAVector(a2, n);
+  $("lecturaEq").innerHTML = [
+    ["Conteos de $a$", bits(k1)], ["Conteos de $a'$", bits(k2)],
+    ["Vector $x$ de $a$", bitsHTML(x1)], ["Vector $x$ de $a'$", bitsHTML(x2)],
+  ].map(([p, q]) => `<div><span class="et">${p}</span> ${q}</div>`).join("");
+  render($("lecturaEq"));
+  // todas las claves
+  let filas = "", distinguen = 0;
+  const total = 1 << n, maxFilas = 64;
+  for (let m = 0; m < total; m++) {
+    const s = Array.from({length: n}, (_, i) => (m >> i) & 1);
+    const N1 = s.reduce((acc, si, i) => acc + si * k1[i], 0), N2 = s.reduce((acc, si, i) => acc + si * k2[i], 0);
+    const f1 = f(s, x1, 0), f2 = f(s, x2, 0), dist = f1 !== f2;
+    if (dist) distinguen++;
+    if (m < maxFilas) {
+      const S = "{" + s.map((v, i) => v ? i + 1 : null).filter(v => v).join(", ") + "}";
+      filas += `<tr class="${dist ? "distingue" : ""}"><td>${S === "{}" ? "∅" : S}</td><td>${N1}</td><td>${N2}</td><td>${N1 - N2}</td><td>${f1 ? "↓" : "↑"}</td><td>${f2 ? "↓" : "↑"}</td></tr>`;
+    }
+  }
+  $("tablaEq").innerHTML = `<thead><tr><th>Clave $S$</th><th>$N_S(a)$</th><th>$N_S(a')$</th><th>Diferencia</th><th>Final $a$</th><th>Final $a'$</th></tr></thead><tbody>${filas}</tbody>` +
+    (total > maxFilas ? `<tfoot><tr><td colspan="6">… se muestran ${maxFilas} de ${total} claves</td></tr></tfoot>` : "");
+  render($("tablaEq"));
+  const iDist = x1.findIndex((v, i) => v !== x2[i]);
+  if (distinguen === 0) {
+    msg.className = "msg ok";
+    msg.textContent = `Equivalentes: las ${total} claves dan la misma orientación final (aguja inicial arriba; desde abajo es igual). Mismo vector x.`;
+  } else {
+    msg.className = "msg mal";
+    msg.textContent = `No equivalentes: ${distinguen} de ${total} claves las distinguen. El botón ${iDist + 1} tiene distinta paridad; la clave {${iDist + 1}} basta.`;
+  }
+}
+
+// ---------------------------------------------------------------- KaTeX y código
+function render(nodo) {
+  if (window.renderMathInElement) renderMathInElement(nodo, {delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}], throwOnError: false});
+}
+const CODIGO = `"""Taller 2 -- La caja fuerte: orientación final de la aguja (punto 1.2)."""
+
+from itertools import product
+
+
+def secuencia_a_vector(secuencia, n):
+    """Vector x de n bits de una secuencia de botones (punto 1.1).
+
+    x[i-1] = 1 si el botón i aparece un número impar de veces, y 0 si no.
+    """
+    x = [0] * n
+    for boton in secuencia:
+        x[boton - 1] ^= 1      # cada aparición cambia la paridad del botón
+    return x
+
+
+def f(s, x, b):
+    """Orientación final de la aguja (0 hacia arriba, 1 hacia abajo).
+
+    s: vector indicador de la clave, x: vector de la secuencia,
+    b: orientación inicial.  Calcula b xor (s_1 and x_1) xor ... xor (s_n and x_n).
+    """
+    resultado = b
+    for s_i, x_i in zip(s, x):
+        resultado ^= s_i & x_i   # el botón i gira la aguja solo si s_i = x_i = 1
+    return resultado`;
+function resaltar(src) {
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  let enDoc = false;
+  return src.split("\n").map(linea => {
+    const comillas = (linea.match(/"""/g) || []).length;
+    if (enDoc || comillas) {                       // línea de docstring
+      if (comillas % 2 === 1) enDoc = !enDoc;
+      return `<span class="str">${esc(linea)}</span>`;
+    }
+    let codigo = linea, com = "";
+    const h = linea.indexOf("#");
+    if (h >= 0) { codigo = linea.slice(0, h); com = linea.slice(h); }
+    const html = esc(codigo).replace(/\b(def|for|in|return|from|import)\b/g, '<span class="kw">$1</span>');
+    return html + (com ? `<span class="com">${esc(com)}</span>` : "");
+  }).join("\n");
+}
+
+// ---------------------------------------------------------------- todo junto
+function todo() { actualizarCaja(); actualizarLectura(); if (!animando) dibujarCircuito(); }
+
+function cambiarN(n) {
+  const viejo = E.s;
+  E.n = n; E.s = Array.from({length: n}, (_, i) => i < viejo.length ? viejo[i] : (i % 2 === 0 ? 1 : 0));
+  E.propuesta = new Array(n).fill(0); E.consultas = [];
+  $("msgAbrir").textContent = ""; $("btnAbrir").disabled = false;
+  nuevaConsulta(); dibujarCaja(); construirInterruptores(); todo(); compararSecuencias();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const sel = $("selN");
+  for (let k = 1; k <= 8; k++) { const o = document.createElement("option"); o.value = k; o.textContent = k; if (k === 4) o.selected = true; sel.appendChild(o); }
+  sel.addEventListener("change", () => cambiarN(+sel.value));
+  $("btnAzar").addEventListener("click", () => { E.s = E.s.map(() => Math.random() < .5 ? 1 : 0); reiniciar(); });
+  $("chkOcultar").addEventListener("change", ev => { E.ocultar = ev.target.checked; construirInterruptores(); todo(); });
+  $("chkCubrir").addEventListener("change", ev => { E.cubrir = ev.target.checked; E.revelada = !E.cubrir; todo(); });
+  $("bArriba").addEventListener("click", () => { E.b = 0; nuevaConsulta(); todo(); });
+  $("bAbajo").addEventListener("click", () => { E.b = 1; nuevaConsulta(); todo(); });
+  $("btnBorrar").addEventListener("click", () => { nuevaConsulta(); todo(); });
+  $("btnConsultar").addEventListener("click", consultar);
+  $("btnAbrir").addEventListener("click", abrir);
+  $("btnReiniciar").addEventListener("click", reiniciar);
+  $("btnAnimar").addEventListener("click", animarCircuito);
+  $("secA").addEventListener("input", compararSecuencias);
+  $("secB").addEventListener("input", compararSecuencias);
+  $("btnCompararEj").addEventListener("click", () => { $("secA").value = "2,1,2,3"; $("secB").value = "3,1"; compararSecuencias(); });
+  $("btnCompararNo").addEventListener("click", () => { $("secA").value = "1,2"; $("secB").value = "1"; compararSecuencias(); });
+  $("codigo").innerHTML = resaltar(CODIGO);
+
+  dibujarCaja(); construirInterruptores(); nuevaConsulta(); todo(); compararSecuencias();
+  render(document.body);
+  requestAnimationFrame(cuadro);
+});
+</script>
+</body>
+</html>
