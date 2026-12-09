@@ -3,6 +3,7 @@
 Uso:
     python punto_3_1.py --simulado    # ensayo local con un simulador con ruido (no gasta QPU)
     python punto_3_1.py               # ejecución en un procesador cuántico de IBM
+    python punto_3_1.py --trabajo ID  # consultar el uso de QPU de un trabajo ya ejecutado
 
 Antes de la ejecución real hay que guardar una sola vez la cuenta de IBM Quantum en el
 propio computador (el token no se escribe en este archivo):
@@ -40,6 +41,8 @@ def main(simulado):
     qc = circuito_descubrir(construir_caja(N, S))
     pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
     qc_t = pm.run(qc)                              # circuito traducido a las puertas del dispositivo
+    fisicos = qc_t.layout.final_index_layout()[: N + 1]
+    print("qubits físicos usados (q_0, ..., q_n):", fisicos)
     duracion = qc_t.estimate_duration(backend.target, unit="s")
     print(f"puertas tras transpilar: {dict(qc_t.count_ops())}, profundidad: {qc_t.depth()}")
     print(f"duración estimada por disparo: {duracion * 1e6:.2f} µs;  x {DISPAROS} disparos: {duracion * DISPAROS:.4f} s")
@@ -58,16 +61,32 @@ def main(simulado):
     uso = None
     if not simulado:
         uso = trabajo.usage()                      # segundos de QPU que IBM cobra al presupuesto
-        print(f"uso de QPU reportado: {uso} s")
+        print(f"uso de QPU reportado: {uso} s  (si sale 0, consultar luego con --trabajo {trabajo.job_id()})")
 
     with open("resultados_3_1" + ("_simulado" if simulado else "") + ".json", "w") as archivo:
         json.dump({"dispositivo": backend.name, "trabajo": trabajo.job_id(), "n": N, "clave": sorted(S),
                    "disparos": DISPAROS, "criterio": CRITERIO, "aciertos": aciertos,
-                   "duracion_por_disparo_s": duracion, "uso_qpu_s": uso, "conteos": conteos},
+                   "qubits_fisicos": fisicos, "duracion_por_disparo_s": duracion, "uso_qpu_s": uso,
+                   "conteos": conteos},
                   archivo, indent=2)
+
+
+def consultar_uso(id_trabajo):
+    """Uso de QPU de un trabajo ya ejecutado (no envía nada nuevo ni gasta presupuesto)."""
+    trabajo = QiskitRuntimeService().job(id_trabajo)
+    metricas = trabajo.metrics()
+    print("trabajo:", id_trabajo, " estado:", trabajo.status(), " dispositivo:", trabajo.backend().name)
+    print("uso de QPU (usage):", trabajo.usage(), "s")
+    print("métricas de uso:", metricas.get("usage"))
+    print("tiempos:", metricas.get("timestamps"))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--simulado", action="store_true", help="usar un simulador con ruido local")
-    main(parser.parse_args().simulado)
+    parser.add_argument("--trabajo", help="consultar el uso de QPU de un trabajo ya ejecutado")
+    argumentos = parser.parse_args()
+    if argumentos.trabajo:
+        consultar_uso(argumentos.trabajo)
+    else:
+        main(argumentos.simulado)
