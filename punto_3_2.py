@@ -2,7 +2,9 @@
 
 Uso:
     python punto_3_2.py --planear              # transpila y estima, sin enviar nada
-    python punto_3_2.py --enviar --ronda 1     # envía todos los tamaños en un solo trabajo
+    python punto_3_2.py --enviar --ronda 1     # ronda 1 (exploración): todos los tamaños en un solo trabajo
+    python punto_3_2.py --planear --ronda 2    # ronda 2 (precisión): estima sin enviar
+    python punto_3_2.py --enviar --ronda 2     # ronda 2: tamaños cerca del cruce del 80 %, en un solo trabajo
     python punto_3_2.py --planear --simulado   # igual que --planear, con la copia local de ibm_marrakesh
 """
 
@@ -16,9 +18,16 @@ from punto_2_2 import circuito_descubrir
 
 DISPOSITIVO = "ibm_marrakesh"          # el mismo del piloto, para comparar los tamaños
 # ---- Decisiones del punto 3.2: tamaño n -> número de disparos ----
-DISPAROS = {4: 1000, 8: 1000, 12: 1000, 16: 1000, 24: 1000, 32: 1000, 48: 1000, 64: 1000}
+# Ronda 1 (exploración): tamaños de 4 a 64, 1000 disparos cada uno.
+# Ronda 2 (precisión): la ronda 1 dio 82.6 % en n=4 y 71.6 % en n=8, así que el cruce del
+# criterio (80 %) está entre 4 y 8. Se miden los tamaños intermedios con 4000 disparos cada uno.
+DISPAROS_POR_RONDA = {
+    "1": {4: 1000, 8: 1000, 12: 1000, 16: 1000, 24: 1000, 32: 1000, 48: 1000, 64: 1000},
+    "2": {4: 4000, 5: 4000, 6: 4000, 7: 4000},
+}
+DISPAROS = DISPAROS_POR_RONDA["1"]      # se reemplaza en main() según --ronda
 USO_PILOTO_S, DISPAROS_PILOTO = 2, 1000  # consumo medido en el punto 3.1
-PRESUPUESTO_RESTANTE_S = 118
+PRESUPUESTO_RESTANTE_S = 118             # antes de la ronda 1
 
 
 def clave_impar(n):
@@ -68,10 +77,12 @@ def informe(filas):
     circuito = sum(f["disparos"] * f["duracion_s"] for f in filas)
     estimado = USO_PILOTO_S * total / DISPAROS_PILOTO + circuito
     print(f"disparos totales: {total};  tiempo de circuito: {circuito:.3f} s")
-    print(f"uso de QPU estimado (escalando el piloto): {estimado:.1f} s de {PRESUPUESTO_RESTANTE_S} s restantes")
+    print(f"uso de QPU estimado (escalando el piloto): {estimado:.1f} s  (quedaban {PRESUPUESTO_RESTANTE_S} s antes de la ronda 1)")
 
 
 def main(argumentos):
+    global DISPAROS
+    DISPAROS = DISPAROS_POR_RONDA[argumentos.ronda or "1"]
     if argumentos.simulado:
         from qiskit_ibm_runtime.fake_provider import FakeMarrakesh
         backend = FakeMarrakesh()
