@@ -1,0 +1,66 @@
+{
+  "dispositivo": "ibm_marrakesh",
+  "trabajo": "dcd1e8g290vc7396c25g",
+  "tamanos": [
+    {
+      "n": 4,
+      "clave": [
+        1,
+        3
+      ],
+      "bits": "0101",
+      "disparos": 4000,
+      "cz": 2,
+      "profundidad": 14,
+      "duracion_s": 2.964e-06,
+      "p_estimada": 0.9812641789864969,
+      "aciertos": 3605
+    },
+    {
+      "n": 5,
+      "clave": [
+        1,
+        3,
+        5
+      ],
+      "bits": "10101",
+      "disparos": 4000,
+      "cz": 3,
+      "profundidad": 15,
+      "duracion_s": 3.032e-06,
+      "p_estimada": 0.9618758209780631,
+      "aciertos": 3383
+    },
+    {
+      "n": 6,
+      "clave": [
+        1,
+        3,
+        5
+      ],
+      "bits": "010101",
+      "disparos": 4000,
+      "cz": 3,
+      "profundidad": 15,
+      "duracion_s": 3.032e-06,
+      "p_estimada": 0.9584416495302976,
+      "aciertos": 3302
+    },
+    {
+      "n": 7,
+      "clave": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "bits": "1010101",
+      "disparos": 4000,
+      "cz": 7,
+      "profundidad": 21,
+      "duracion_s": 3.344e-06,
+      "p_estimada": 0.9369638707452046,
+      "aciertos": 3064
+    }
+  ]
+}
