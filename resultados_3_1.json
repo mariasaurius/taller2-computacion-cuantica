@@ -1,0 +1,26 @@
+{
+  "dispositivo": "ibm_marrakesh",
+  "trabajo": "dccqppo290vc73960tt0",
+  "n": 4,
+  "clave": [
+    1,
+    3
+  ],
+  "disparos": 1000,
+  "criterio": 0.8,
+  "aciertos": 790,
+  "duracion_por_disparo_s": 2.964e-06,
+  "uso_qpu_s": 0,
+  "conteos": {
+    "0101": 790,
+    "1101": 125,
+    "0100": 27,
+    "0001": 41,
+    "0000": 5,
+    "1111": 2,
+    "1001": 3,
+    "0111": 5,
+    "1100": 1,
+    "0011": 1
+  }
+}

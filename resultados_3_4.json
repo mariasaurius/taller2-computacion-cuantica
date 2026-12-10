@@ -1,0 +1,371 @@
+{
+  "python": "3.14.7",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "procesador": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "piso_sleep_s": 0.0006370999999489868,
+  "tamanos": [
+    {
+      "n": 4,
+      "consultas_clasicas": 4,
+      "recupera_clasico": true,
+      "t_clasico_s": 4.589760000089882e-06,
+      "t_cuantico_s": 2.96e-06,
+      "aciertos_cuanticos": 3605,
+      "disparos": 4000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.0027290299996820975,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.0024468599996907868,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.0024401099999522557,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.0024326599999767496,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.0062987100001919314,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 5,
+      "consultas_clasicas": 5,
+      "recupera_clasico": true,
+      "t_clasico_s": 9.984325000004901e-06,
+      "t_cuantico_s": 3.03e-06,
+      "aciertos_cuanticos": 3383,
+      "disparos": 4000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.0030913099999452243,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.0030312300001241964,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.0030244699999457227,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.0030007000001205596,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.007703319999927771,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 6,
+      "consultas_clasicas": 6,
+      "recupera_clasico": true,
+      "t_clasico_s": 8.604770477285831e-06,
+      "t_cuantico_s": 3.03e-06,
+      "aciertos_cuanticos": 3302,
+      "disparos": 4000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.003458639999735169,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.0036659599998529304,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.0037815900002897253,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.0037047699999675386,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.009500819999811939,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 7,
+      "consultas_clasicas": 7,
+      "recupera_clasico": true,
+      "t_clasico_s": 1.201547077334128e-05,
+      "t_cuantico_s": 3.34e-06,
+      "aciertos_cuanticos": 3064,
+      "disparos": 4000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.0042850699999689825,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.004491330000018934,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.004384950000167009,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.004158789999928558,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.011061090000293917,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 8,
+      "consultas_clasicas": 8,
+      "recupera_clasico": true,
+      "t_clasico_s": 1.8948279999312946e-05,
+      "t_cuantico_s": 3.42e-06,
+      "aciertos_cuanticos": 716,
+      "disparos": 1000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.004558610000094632,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.00482241999998223,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.004804009999861592,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.004876249999870197,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.01285494000003382,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 12,
+      "consultas_clasicas": 12,
+      "recupera_clasico": true,
+      "t_clasico_s": 2.4601680671898644e-05,
+      "t_cuantico_s": 4.38e-06,
+      "aciertos_cuanticos": 542,
+      "disparos": 1000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.007592700000168406,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.007344349999766564,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.007493509999767412,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.010531029999765452,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.018930529999852296,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 16,
+      "consultas_clasicas": 16,
+      "recupera_clasico": true,
+      "t_clasico_s": 2.8442800001357684e-05,
+      "t_cuantico_s": 4.97e-06,
+      "aciertos_cuanticos": 463,
+      "disparos": 1000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.01000808999997389,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.009450180000203545,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.009872680000262335,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.0106374599999981,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.02605468000001565,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 24,
+      "consultas_clasicas": 24,
+      "recupera_clasico": true,
+      "t_clasico_s": 5.9191476591796494e-05,
+      "t_cuantico_s": 6.86e-06,
+      "aciertos_cuanticos": 109,
+      "disparos": 1000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.01592477999984112,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.016149640000003275,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.015891240000200924,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.016545030000270345,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.03866913999991084,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 32,
+      "consultas_clasicas": 32,
+      "recupera_clasico": true,
+      "t_clasico_s": 0.00012985696000396274,
+      "t_cuantico_s": 9.89e-06,
+      "aciertos_cuanticos": 4,
+      "disparos": 1000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.019788839999819174,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.021757010000146692,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.019862930000090272,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.020490369999970427,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.05263464000017848,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 48,
+      "consultas_clasicas": 48,
+      "recupera_clasico": true,
+      "t_clasico_s": 0.00018546490384079123,
+      "t_cuantico_s": 1.137e-05,
+      "aciertos_cuanticos": 0,
+      "disparos": 1000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.030652520000148797,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.02997679000000062,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.030482389999815496,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.030944309999904364,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.07473900000004505,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    },
+    {
+      "n": 64,
+      "consultas_clasicas": 64,
+      "recupera_clasico": true,
+      "t_clasico_s": 0.0002883208333351388,
+      "t_cuantico_s": 1.642e-05,
+      "aciertos_cuanticos": 0,
+      "disparos": 1000,
+      "d_umbral_s": 0.0,
+      "ensayos": {
+        "1e-07": {
+          "t_s": 0.0389617000000726,
+          "cruza": true
+        },
+        "1e-06": {
+          "t_s": 0.0417920600000798,
+          "cruza": true
+        },
+        "1e-05": {
+          "t_s": 0.04159698000003118,
+          "cruza": true
+        },
+        "1e-04": {
+          "t_s": 0.04408690000018396,
+          "cruza": true
+        },
+        "1e-03": {
+          "t_s": 0.10519754000015383,
+          "cruza": true
+        }
+      },
+      "menor_d_cruce_s": 1e-07
+    }
+  ]
+}

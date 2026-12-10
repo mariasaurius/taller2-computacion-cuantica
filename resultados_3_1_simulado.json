@@ -1,0 +1,22 @@
+{
+  "dispositivo": "fake_torino",
+  "trabajo": "6af0b22c-19f7-4f20-a3c5-425d5b18c788",
+  "n": 4,
+  "clave": [
+    1,
+    3
+  ],
+  "disparos": 1000,
+  "criterio": 0.8,
+  "aciertos": 966,
+  "duracion_por_disparo_s": 1.872e-06,
+  "uso_qpu_s": null,
+  "conteos": {
+    "0101": 966,
+    "1101": 11,
+    "0100": 7,
+    "0001": 10,
+    "0111": 4,
+    "0000": 2
+  }
+}
