@@ -21,6 +21,8 @@ Página interactiva y código del **Taller 2** de *Introducción a la Computaci�
 | [`punto_2_2.py`](punto_2_2.py) | 2.2 | decodificador en Qiskit `descubrir(caja)`: la clave con una sola consulta |
 | [`entrega_2.py`](entrega_2.py) | Entrega | prueba reproducible: misma clave para las dos estrategias y número de consultas |
 | [`punto_3_1.py`](punto_3_1.py) | 3.1 | prueba piloto en un procesador cuántico de IBM (`--simulado` para ensayar sin gastar QPU) |
+| [`punto_3_2.py`](punto_3_2.py) | 3.2 | elección de tamaños: `--planear` estima sin enviar; `--enviar --ronda 1` o `2` ejecuta en IBM |
+| [`punto_3_4.py`](punto_3_4.py) | 3.4 | comparación clásica: tiempo por apertura, umbral de latencia y comprobación con `time.sleep` |
 
 ```bash
 pip install qiskit qiskit-aer qiskit-ibm-runtime   # Qiskit, simulador y acceso a IBM Quantum
@@ -31,6 +33,7 @@ python punto_2_2.py
 python entrega_2.py
 python punto_3_1.py --simulado   # ensayo con ruido simulado
 python punto_3_1.py              # en hardware real (requiere cuenta de IBM Quantum guardada)
+python punto_3_4.py              # comparación clásica, sin IBM
 ```
 
 ![Circuito del decodificador (punto 2.2)](figuras/circuito_descubrir.png)
